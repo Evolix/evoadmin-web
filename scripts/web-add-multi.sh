@@ -569,7 +569,7 @@ EOT
         # FIXME we need to restart the container *before* testing, so that /etc/passwd 
         # and friends are actually in sync with the host's
         systemctl restart php"${php_dot}"
-        podman exec php-fpm"${php_dot}" php-fpm"${php_dot}" -t
+        podman exec php"${php_dot}" php-fpm"${php_dot}" -t
         step_ok "Rechargement de php-fpm dans php${php_version}"
     done
 
