@@ -685,7 +685,9 @@ op_del() {
         mv "/etc/apache2-${login}" "/etc/apache2-${login}"."$(date '+%Y%m%d-%H%M%S')".bak
     fi
 
+    mount -o remount,rw /usr
     rm -f /usr/local/sbin/a2{en,dis}{mod,site,conf}-"${login}" /usr/local/sbin/apache2ctl-"${login}"
+    mount -o remount /usr
     rm -rf /var/log/apache2-"${login}"
     rm -f /etc/logrotate.d/apache2-"${login}" /etc/default/apache-htcacheclean-"${login}"
 
