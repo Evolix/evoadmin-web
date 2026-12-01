@@ -568,7 +568,7 @@ EOT
         php_dot=${php_version:0:1}.${php_version:1:1}
         # FIXME we need to restart the container *before* testing, so that /etc/passwd 
         # and friends are actually in sync with the host's
-        systemctl restart php-fpm"${php_dot}"
+        systemctl restart php"${php_dot}"
         podman exec php-fpm"${php_dot}" php-fpm"${php_dot}" -t
         step_ok "Rechargement de php-fpm dans php${php_version}"
     done
@@ -695,7 +695,7 @@ op_del() {
     for php_version in "${PHP_VERSIONS[@]}"; do
         php_dot=${php_version:0:1}.${php_version:1:1}
         rm -f /etc/php/evolinux-"${php_dot}"/fpm/pool.d/"${login}".conf
-        systemctl reload-or-restart php-fpm"${php_dot}"
+        systemctl reload-or-restart php"${php_dot}"
     done
 
     if [ -d /etc/awstats ]; then
