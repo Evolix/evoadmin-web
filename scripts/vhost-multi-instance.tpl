@@ -1,38 +1,29 @@
 <VirtualHost 127.0.0.80:UID>
     ServerName DEFAULT
 
-   <IfModule remoteip_module>
-        RemoteIPHeader X-Forwarded-For
-        RemoteIPTrustedProxy 127.0.0.1
-   </IfModule>
+    <IfModule remoteip_module>
+         RemoteIPHeader X-Real-IP
+         RemoteIPTrustedProxy 127.0.0.1
+    </IfModule>
+
+    RequestHeader set X-Real-IP "expr=%{REMOTE_ADDR}"
 
     # Repertoire principal
     DocumentRoot HOME_DIR/XXX/www/
 
     # Propriete du repertoire
-    <Directory HOME_DIR/XXX/www/>
+    <Directory HOME_DIR/XXX/>
         #Options +Indexes +SymLinksIfOwnerMatch
         Options +SymLinksIfOwnerMatch
-        AllowOverride AuthConfig Limit FileInfo
+        AllowOverride AuthConfig Limit FileInfo Indexes
         Require all granted
     </Directory>
 
-    # CGI
-    ScriptAlias /cgi-RANDOM /usr/lib/cgi-bin/
-    <Directory /usr/lib/cgi-bin/>
-        Options +ExecCGI -MultiViews
-        AllowOverride None
-
-        AuthName "Restricted"
-        AuthUserFile HOME_DIR/XXX/.htpasswd
-        AuthType Basic
-        Require valid-user
-
-        #Include /etc/apache2-XXX/ipaddr_whitelist.conf
-    </Directory>
-
     # LOG
-    CustomLog HOME_DIR/XXX/log/access.log combined
+    # evite les logs en double si l'on passe par Anubis (on sélectionne le 1er passage, avant Anubis)
+    #CustomLog HOME_DIR/XXX/log/access.log combined
+    #CustomLog HOME_DIR/XXX/log/access.log combined "expr=-n req_novary('X-Anubis-Action')"
+    CustomLog HOME_DIR/XXX/log/access.log combined "expr=-z req_novary('X-Anubis-Action')"
     ErrorLog  HOME_DIR/XXX/log/error.log
 
     # AWSTATS
