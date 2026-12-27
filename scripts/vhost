@@ -1,4 +1,4 @@
-<VirtualHost *:80 *:443>
+<VirtualHost *:80 *:443 *:8443 *:8444>
 
     # FQDN principal
     ServerName SERVERNAME
@@ -13,10 +13,10 @@
     IncludeOptional /etc/apache2/ssl/XXX.con[f]
 
     # Propriete du repertoire
-    <Directory HOME_DIR/XXX/www/>
+    <Directory HOME_DIR/XXX/>
         #Options +Indexes +SymLinksIfOwnerMatch
         Options +SymLinksIfOwnerMatch
-        AllowOverride AuthConfig Limit FileInfo
+        AllowOverride AuthConfig Limit FileInfo Indexes
         Require all granted
     </Directory>
 
