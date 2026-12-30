@@ -26,9 +26,6 @@
     CustomLog HOME_DIR/XXX/log/access.log combined "expr=-z req_novary('X-Anubis-Action')"
     ErrorLog  HOME_DIR/XXX/log/error.log
 
-    # AWSTATS
-    SetEnv AWSTATS_FORCE_CONFIG XXX
-
     # For Wordpress and other PHP apps that wants to do HTTPS redirection themselves
     SetEnvIf X-Forwarded-Proto https HTTPS=on
 
